@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,Accept,Accept,PASS,24 records validated
+T02,Missing status,Reject,Reject,PASS,Row 2: missing value
+T03,Negative duration,Reject,Reject,PASS,Row 2: invalid duration
