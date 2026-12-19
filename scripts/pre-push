@@ -1,0 +1,27 @@
+#!/bin/sh
+
+while read local_ref local_sha remote_ref remote_sha
+do
+    if [ "$remote_ref" = "refs/heads/release" ]; then
+
+        if [ "$local_sha" = "0000000000000000000000000000000000000000" ]; then
+            echo "BLOCKED: Release deletion is not allowed"
+            exit 1
+        fi
+
+        echo "Checking release validation..."
+
+        develop_sha=$(git rev-parse refs/heads/develop)
+
+        if [ "$local_sha" != "$develop_sha" ]; then
+            echo "BLOCKED: Release must match develop"
+            exit 1
+        fi
+
+        python scripts/test_validation.py || exit 1
+
+        echo "Release validation passed"
+    fi
+done
+
+exit 0
